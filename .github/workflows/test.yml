@@ -9,8 +9,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
-    name: 构建
+  test:
+    name: Test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
