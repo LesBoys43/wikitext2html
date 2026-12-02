@@ -44,7 +44,7 @@ function transformSingleList(doc: string[]): string {
 			if (skip !== false)
 				if (skip === i) skip = false;
 				else continue;
-			const m = line.match(/^([#*]+)([^#*].*$)/)!;
+			const m = line.match(/^([#*]+)\s*([^#*].*$)/)!;
 			const level = m[1];
 			const markers = level.split('') as Marker[];
 			const content = m[2];
