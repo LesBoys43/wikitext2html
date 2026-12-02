@@ -17,8 +17,8 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsup",
-    "lint": "eslint src",
-    "lint:fix": "eslint --fix src",
+    "lint": "eslint src && eslint scripts",
+    "lint:fix": "eslint --fix src && eslint --fix scripts",
     "test": "nr build && qunit tests/all.ts",
     "prepare": "nr build",
     "transform": "node scripts/transform-cli.ts"
