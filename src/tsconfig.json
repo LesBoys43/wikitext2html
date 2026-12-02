@@ -1,5 +1,11 @@
 {
     "compilerOptions": {
-        "noEmit": true
+        "noEmit": true,
+        "lib": [
+            "ESNext"
+        ],
+        "target": "esnext",
+        "module": "es6",
+        "moduleResolution": "bundler"
     }
 }
