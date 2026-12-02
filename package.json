@@ -21,7 +21,8 @@
     "lint:fix": "eslint --fix src && eslint --fix scripts",
     "test": "nr build && qunit tests/all.ts",
     "prepare": "nr build",
-    "transform": "node scripts/transform-cli.ts"
+    "transform": "node scripts/transform-cli.ts",
+    "typecheck": "tsc --project src"
   },
   "devDependencies": {
     "@antfu/ni": "^30.6.0",
