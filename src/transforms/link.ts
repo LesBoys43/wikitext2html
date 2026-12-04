@@ -14,7 +14,7 @@ export default {
 	function: function transformLink(current: string, {linkURLTemplate}: Required<Options>):
 	string {
 		return current.replace(
-			/\[\[([^|[\]]+)(?:\|([^[\]]+))?\]\]/g,
+			/\[\[([^|[\]]+)(?:\|([^[\]<]+))?\]\]/g,
 			(_, pageName: string, display: string | undefined) =>
 				buildA(applyTemplate(pageName, linkURLTemplate), display ?? pageName),
 		);
