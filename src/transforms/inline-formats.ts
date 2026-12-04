@@ -14,7 +14,7 @@ const INLINE_FORMATS: InlineFormat[] = [
 	bold,
 	italic,
 	boldAndItalic,
-].sort(({priority: a}, {priority: b}) => a - b);
+].sort(({priority: a}, {priority: b}) => b - a);
 
 function buildElStr(el: string | string[]): {opening: string; closing: string} {
 	const normalized = Array.isArray(el) ? el : [el];
