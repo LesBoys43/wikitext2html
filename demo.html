@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wikitext2html Demo</title>
+    <script src="https://unpkg.com/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://unpkg.com/tinybounce@1.2.0/dist/tinybounce.bundle.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "wikitext2html": "https://unpkg.com/wikitext2html@latest/dist/index.min.js",
+                "banana-i18n": "https://unpkg.com/banana-i18n@2.4.0/dist/esm/banana-i18n.js"
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://unpkg.com/@wikimedia/codex/dist/codex.style.css">
+    <link rel="stylesheet" href="https://unpkg.com/@wikimedia/codex-design-tokens/dist/theme-wikimedia-ui.css">
+</head>
+
+<body>
+    <div id="loading" class="loading">
+        <div class="cdx-progress-indicator">
+            <div class="cdx-progress-indicator__indicator">
+                <progress class="cdx-progress-indicator__indicator__progress"
+                    aria-labelledby="loading-label"></progress>
+            </div>
+            <div class="cdx-label cdx-progress-indicator__label">
+                <label class="cdx-label__label" id="loading-label">
+                    <span class="cdx-label__label__text loading-label"><br>Loading initialization data... <span
+                            class="loading-subtle"><br>[If you still see this after 10s, please file an
+                            issue.]</span></span>
+                </label>
+            </div>
+        </div>
+    </div>
+    <div id="app">
+        <header class="header">
+            <h1 class="brand" data-i18n="brand-title"></h1>
+            <a href="https://github.com/LesBoys43/wikitext2html" class="github-link">
+                <img class="github-logo" src="https://unpkg.com/simple-icons@16.39.0/icons/github.svg" width="24"
+                    height="24" alt="" />
+                <span class="github-text">GitHub</span>
+            </a>
+        </header>
+        <nav class="toolbar">
+            <label class="langsel"><span data-i18n="language-selector-label"></span>
+                <div id="langsel" class="language-selector cdx-toggle-button-group">
+                    <button class="cdx-toggle-button cdx-toggle-button--framed" data-language-selector-lang="en"
+                        data-language-selector-active>English</button>
+                    <button class="cdx-toggle-button cdx-toggle-button--framed"
+                        data-language-selector-lang="zh">中文</button>
+                </div>
+            </label>
+        </nav>
+        <main>
+            <article class="introduction cdx-card">
+                <div class="cdx-card__text">
+                    <h2 class="cdx-card__text__title" data-i18n="introduction-title"></h2>
+                    <p class="cdx-card__text__description" data-i18n="introduction-content" data-i18n-parse-as-wikitext>
+                    </p>
+                    <div class="cdx-card__text__supporting-text">
+                        <a class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--action-progressive cdx-button--weight-primary"
+                            href="https://github.com/LesBoys43/wikitext2html#readme"
+                            data-i18n="introduction-learn-more"></a>
+                    </div>
+                </div>
+            </article>
+            <div class="demo">
+                <h2 class="title" data-i18n="try-title"></h2>
+                <div class="editor">
+                    <div class="cdx-text-area">
+                        <textarea id="wikitext" class="cdx-text-area__textarea" placeholder="Wikitext..."></textarea>
+                    </div>
+                </div>
+                <div class="html">
+                    <div class="cdx-text-area">
+                        <textarea id="html" class="cdx-text-area__textarea" readonly placeholder="HTML"></textarea>
+                    </div>
+                </div>
+                <div class="preview">
+                    <iframe sandbox id="preview-frame" width="100%" height="100%" src="about:srcdoc"
+                        srcdoc="Preview"></iframe>
+                </div>
+                <div class="config">
+                    <details class="cdx-accordion">
+                        <summary data-i18n="try-config"></summary>
+                        <div>
+                            <div class="cdx-text-area">
+                                <textarea id="config" class="cdx-text-area__textarea" placeholder="..."></textarea>
+                            </div>
+                            <div class="hidden cdx-message cdx-message--error" id="invalid-config">
+                                <span class="cdx-message__icon"></span>
+                                <span class="cdx-message__content" data-i18n="try-config-invalid"></span>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+            <article class="faqs">
+                <h2 data-i18n="faq-title"></h2>
+                <section>
+                    <details class="faq cdx-accordion cdx-accordion--separation-minimal">
+                        <summary data-i18n="faq-1-title"></summary>
+                        <p class="faq-content" data-i18n="faq-1-content" data-i18n-parse-as-wikitext></p>
+                    </details>
+                </section>
+                <section>
+                    <details class="faq cdx-accordion cdx-accordion--separation-minimal">
+                        <summary data-i18n="faq-2-title"></summary>
+                        <p class="faq-content" data-i18n="faq-2-content" data-i18n-parse-as-wikitext></p>
+                    </details>
+                </section>
+                <section>
+                    <details class="faq cdx-accordion cdx-accordion--separation-minimal">
+                        <summary data-i18n="faq-3-title"></summary>
+                        <p class="faq-content" data-i18n="faq-3-content" data-i18n-parse-as-wikitext></p>
+                    </details>
+                </section>
+                <section>
+                    <details class="faq cdx-accordion cdx-accordion--separation-minimal">
+                        <summary data-i18n="faq-4-title"></summary>
+                        <p class="faq-content" data-i18n="faq-4-content" data-i18n-parse-as-wikitext></p>
+                    </details>
+                </section>
+            </article>
+        </main>
+
+        <style>
+            *,
+            *::before,
+            *::after {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            :root {
+                color: var(--color-base);
+            }
+
+            .header {
+                background: var(--background-color-neutral);
+                padding: var(--spacing-100);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .header .brand {
+                font-size: var(--font-size-xxx-large);
+            }
+
+            .github-link {
+                text-decoration: none;
+            }
+
+            .github-link:hover .github-text {
+                text-decoration: underline;
+            }
+
+            .github-link .github-text {
+                display: inline-block;
+                transform: translateY(-4px);
+            }
+
+            .toolbar {
+                background: var(--background-color-interactive-subtle);
+                padding: var(--spacing-75);
+                display: flex;
+                justify-content: flex-end;
+            }
+
+            .langsel {
+                display: flex;
+                gap: var(--spacing-25);
+                align-items: center;
+            }
+
+            .toolbar,
+            .introduction,
+            .demo,
+            .faqs {
+                margin-top: var(--spacing-50);
+            }
+
+            .demo {
+                background: var(--background-color-interactive);
+                width: var(--size-full);
+                height: var(--size-5600);
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+                gap: var(--spacing-25);
+                grid-template-areas:
+                    "title title"
+                    "editor html"
+                    "editor html"
+                    "editor preview"
+                    "editor preview"
+                    "config config"
+                    "config config";
+            }
+
+            .editor {
+                grid-area: editor;
+            }
+
+            .editor .cdx-text-area textarea {
+                height: calc(var(--size-5600) / 7 * 4);
+                resize: none;
+            }
+
+            .title {
+                grid-area: title;
+                background: var(--background-color-interactive-subtle);
+                line-height: calc(var(--size-5600) / 7);
+            }
+
+            .html {
+                grid-area: html;
+            }
+
+            .html .cdx-text-area textarea {
+                height: calc(var(--size-5600) / 7 * 2);
+                resize: none;
+            }
+
+            .preview {
+                grid-area: preview;
+                background: var(--background-color-base);
+            }
+
+            .preview iframe {
+                border: none;
+            }
+
+            .config {
+                grid-area: config;
+            }
+
+            .config .cdx-text-area textarea {
+                height: calc(var(--size-5600) / 7 * 2);
+                resize: none;
+            }
+
+            .hidden {
+                display: none;
+            }
+
+            .loading {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            .loading-label .loading-subtle {
+                color: var(--color-subtle);
+            }
+
+            #app {
+                display: none;
+            }
+
+            body[data-init-ok] #loading {
+                display: none;
+            }
+
+            body[data-init-ok] #app {
+                display: block;
+            }
+
+            .faq .faq-content {
+                border-left: 2px solid var(--border-color-base);
+                padding-left: var(--spacing-25);
+            }
+
+            .faq .faq-content ul li::marker {
+                display: none;
+            }
+
+            .faq .faq-content ul li::before {
+                content: "·";
+                transform: scale(2);
+                display: inline-block;
+            }
+        </style>
+    </div>
+
+    <script type="module">
+        import Banana from 'banana-i18n';
+        import { wikitextToHtml } from 'wikitext2html';
+
+        // @aigc
+        $.fn.data = function (key, value) {
+            const el = this[0];
+            if (!el) return arguments.length === 1 ? undefined : this;
+            const toCamel = (str) => str.replace(/-([a-z])/g, (g) => g[1].toUpperCase());
+            const camelKey = toCamel(key);
+            if (arguments.length === 1) {
+                return el.dataset[camelKey] || undefined;
+            }
+            if (value === undefined) {
+                delete el.dataset[camelKey];
+                return this;
+            }
+            el.dataset[camelKey] = String(value);
+            return this;
+        };
+        // @aigc
+        $.fn.removeData = function (key) {
+            return this.data(key, undefined);
+        };
+        // @aigc
+        $.fn.hasData = function (key) {
+            return !!this[0] && this[0].dataset.hasOwnProperty(key.replace(/-([a-z])/g, g => g[1].toUpperCase()));
+        };
+
+        async function loadJson(path) {
+            return await (await fetch(path)).json();
+        }
+
+        function applyI18n() {
+            $("[data-i18n]").each((_, e) => {
+                e = $(e);
+                let translated = t(e.data('i18n'));
+                if (e.hasData('i18n-parse-as-wikitext')) e.html(wikitextToHtml(translated, { strict: false }));
+                else e.text(translated);
+            });
+        }
+
+        const banana = new Banana('en', { messages: await loadJson('i18n/en.json') });
+        banana.setLocale('en');
+
+        // window.banana = banana;
+
+        const t = banana.i18n.bind(banana);
+
+        applyI18n();
+
+        $("body").data('init-ok', '');
+
+        function renderLanguageSelector() {
+            $("#langsel").find(".cdx-toggle-button").each((_, e) => (e = $(e)).toggleClass('cdx-toggle-button--toggled-on', e.hasData('language-selector-active')).toggleClass('cdx-toggle-button--toggled-off', !e.hasData('language-selector-active')));
+        }
+        function initLanguageSelector() {
+            $("#langsel").find(".cdx-toggle-button").each((_, e) => (e = $(e)).click(async () => {
+                $("#langsel").find(".cdx-toggle-button").each((_, e) => $(e).removeData('language-selector-active'));
+                e.data('language-selector-active', '');
+                banana.load(await loadJson(`i18n/${e.data('language-selector-lang')}.json`), e.data('language-selector-lang'));
+                banana.setLocale(e.data('language-selector-lang'));
+                applyI18n();
+                renderLanguageSelector();
+            }));
+            renderLanguageSelector();
+        }
+
+        initLanguageSelector();
+
+        let config = {
+            strict: false
+        };
+
+        function render() {
+            let html = wikitextToHtml($("#wikitext").val(), config);
+            $("#html").val(html);
+            $("#preview-frame")[0].srcdoc = html;
+        }
+
+        const debounce = tinybounce;
+
+        $("#wikitext").on("input", debounce(render, 500));
+        $("#wikitext").on("change", render);
+
+        $("#config").val(`
+// It should be a JavaScript object, it will be passed (after merges {strict: false}) into second argument of wikitextToHtml
+{
+    /**
+     * Internal link URL template | URL builder for internal links
+     *
+     * This option defines how to construct the href of <a> in HTML from the
+     * page name of an internal link
+     *
+     * String - A string that contains the $PAGE placeholder. This placeholder
+     * is the URL-encoded page name. This string will be used as the href
+     * Function - A function that receives the raw page name. It should return
+     * the href string
+     *
+     * "/index.php?title=$PAGE" (default): The default template, useful for a
+     * real MediaWiki site
+     */
+    // linkURLTemplate: ...
+}
+        `.trim());
+
+        $("#config").on("change", function () {
+            let parsed;
+            try {
+                parsed = (new Function(`return ${$("#config").val()}`))();
+            } catch {
+                $("#invalid-config").removeClass("hidden")[0].scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            $("#invalid-config").addClass("hidden");
+            config = { ...parsed, strict: false };
+            render();
+        });
+    </script>
+</body>
+
+</html>

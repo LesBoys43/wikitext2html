@@ -1,0 +1,20 @@
+{
+  "@metadata": { "locale": "zh" },
+  "brand-title": "wikitext2html演示",
+  "introduction-title": "什么是wikitext2html？",
+  "introduction-content": "wikitext2html是一个开源、无依赖的JavaScript库，可以把Wikitext转换为可被直接渲染的HTML。",
+  "introduction-learn-more": "了解更多",
+  "language-selector-label": "语言：",
+  "try-title": "试试看！",
+  "try-config": "编辑配置",
+  "try-config-invalid": "配置语法错误，请检查！",
+  "faq-title": "常见问题",
+  "faq-1-title": "这个库支持哪些语法组件？",
+  "faq-1-content": "目前我们支持以下语法组件：\n* 标题\n* 列表\n* 高级列表\n* 内联格式（'''粗体'''、''斜体''和'''''粗斜体'''''）",
+  "faq-2-title": "这个库和知名的wikiparser-node有什么区别？",
+  "faq-2-content": "有一些重大核心区别：\n* '''浏览器支持''': 这个库支持浏览器，而wikiparser-node不可能在保留渲染功能的同时直接用于浏览器中。\n* '''体积''': 最近，wikiparser-node的团队发布了wikiparser-html，一个功能、定位类似这个库的库，但是它的打包大小很大，我们很小，因此在低速网络上更快加载。",
+  "faq-3-title": "这个库和官方的Parsoid有什么区别？",
+  "faq-3-content": "有一些重大核心区别: \n* '''语言''': Parsoid是PHP的，不可能在有可接受的大小和性能的同时用于浏览器。\n* '''配置复杂性''': 即使忽略语言，配置Parsoid使其独立运行也极其复杂，你必须实现3个复杂的接口，而这个库只需一行即可使用。",
+  "faq-4-title": "这个库完全免费吗？",
+  "faq-4-content": "'''是的。'''没有任何隐藏付费点，且这是一个''自由''的库，我们使用一个OSI认证的开源许可证，详见上方介绍。"
+}

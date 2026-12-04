@@ -1,0 +1,20 @@
+{
+  "@metadata": { "locale": "en" },
+  "brand-title": "wikitext2html Demo",
+  "introduction-title": "What is wikitext2html?",
+  "introduction-content": "wikitext2html is an ''open-source'' (BSD-3-Clause), dependency-free JavaScript library that allows you to convert any Wikitext into renderable HTML.",
+  "introduction-learn-more": "Learn more",
+  "language-selector-label": "Language: ",
+  "try-title": "Try it out!",
+  "try-config": "Edit configs",
+  "try-config-invalid": "Config syntax invalid, please check!",
+  "faq-title": "FAQs",
+  "faq-1-title": "What syntax components does this library currently support?",
+  "faq-1-content": "Currently, we supports following syntax components:\n* Titles\n* Lists\n* Advanced lists\n* Inline formats ('''Bold''', ''italic'', and '''''both bold & italic''''')\n* URL\n* Internal link ('''configurable''' template)",
+  "faq-2-title": "What are the differences between this library and popular wikiparser-node?",
+  "faq-2-content": "The main differences are major:\n* '''Browser support''': This library supports browsers; wikiparser-node is impossible to use in a browser when the expected rendering feature is available.\n* '''Size''': Recently, the wikiparser-node team released wikiparser-html, a library like ours, but it has a large dist size; we are tiny and faster on slow networks.",
+  "faq-3-title": "What are the differences between this library and official Parsoid?",
+  "faq-3-content": "The main differences are major:\n* '''Language''': Parsoid is PHP, impossible to use in a browser with acceptable size and speed.\n* '''Configuration complexity''': Even ignoring the language, configuring Parsoid to run standalone is very complex; you must implement 3 complex interfaces, and this library is one-line to use.",
+  "faq-4-title": "Is this library fully free?",
+  "faq-4-content": "'''Yes.''' No hidden paywall, and it is a ''libre'' library; we are using an OSI-certified open-source license; check the introduction above."
+}

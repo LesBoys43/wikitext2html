@@ -1,0 +1,5 @@
+**/*
+!demo.html
+!.gitignore
+!i18n
+!i18n/*.json
