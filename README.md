@@ -5,6 +5,8 @@
 
 `wikitext2html` is a simple, dependency-free MediaWiki Wikitext to HTML renderer. It can be used in a browser or Node.js.
 
+> Live demo: [Click here](https://lesboys43.github.io/wikitext2html/demo.html) to view live demo.
+
 ## Install
 
 Install this package with the following command:

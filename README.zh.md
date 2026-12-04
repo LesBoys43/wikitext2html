@@ -5,6 +5,8 @@
 
 `wikitext2html` 是一个简单，无依赖的MediaWiki Wikitext转HTML库。它可在浏览器或Node.js上使用。
 
+> 在线演示: [点击这里](https://lesboys43.github.io/wikitext2html/demo.html)访问在线演示。
+
 ## 安装
 
 通过下列命令安装本库：
